@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101713"><title>Pump Paper · Trading Lab</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><div class="logo">P</div><div><h1>Pump Paper</h1><p>Trading Lab · Solana</p></div></div><span class="pill">NUR SIMULATION</span></header>
+<main>
+<section id="login" class="login panel"><h2>Dein Trading-Dashboard</h2><p>Mit dem privaten Dashboard-Passwort anmelden. Keine Wallet erforderlich.</p><form id="login-form"><label for="password">Dashboard-Passwort</label><input id="password" type="password" autocomplete="current-password" required minlength="12"><button class="primary" type="submit">Dashboard öffnen</button></form><p id="login-error" role="alert"></p></section>
+<div id="dashboard" hidden>
+<section class="intro"><div><p class="eyebrow">ÜBERSICHT</p><h2>Dein Portfolio</h2><p>Virtuelles Kapital · Spot-Strategie · SOL</p></div><button id="logout" class="quiet">Abmelden</button></section>
+<div id="notice" role="status" class="notice">Warte auf erste Marktdaten.</div>
+<section class="stats">
+<div class="panel hero"><span>Portfolio-Wert (geschätzt)</span><strong id="equity">—</strong><small id="cash">—</small></div>
+<div class="panel metric"><span>Tagesergebnis · UTC</span><strong id="daily">—</strong><small id="realized">—</small></div>
+<div class="panel metric"><span>Offene Positionen</span><strong id="count">—</strong><small id="history-count">—</small></div>
+</section>
+<section class="panel control"><div><h2>Automatik</h2><p id="bot-status">Pausiert</p><p class="small">Stopp pausiert neue Käufe. Offene Positionen werden bei verfügbaren Kursen weiter überwacht.</p></div><div class="buttons"><button id="start" class="primary">▶ Start</button><button id="stop" class="secondary">■ Stopp</button></div></section>
+<div class="split">
+<section class="panel chart-panel"><div class="section-title"><h2>Portfolio-Verlauf</h2><small>Aktuelle Sitzung</small></div><canvas id="chart" role="img" aria-label="Verlauf des geschätzten virtuellen Portfolio-Werts"></canvas><p class="small" id="chart-label">Noch keine Datenpunkte.</p></section>
+<section class="panel"><h2>Risikomanagement</h2><dl class="rules"><dt>Positionsgröße</dt><dd>bis 2 %</dd><dt>Max. Positionen</dt><dd>2</dd><dt>Stop / Ziel (netto)</dt><dd>−10 % / +20 %</dd><dt>Tagesstopp</dt><dd>−2 %</dd><dt>Gebühr / Slippage je Seite</dt><dd>1 % / 1 %</dd></dl><p class="small">Simulierte Grenzen, keine garantierten Ausführungspreise. Keine Shorts oder Hebel.</p></section>
+</div>
+<section class="panel"><div class="section-title"><div><h2>Live-Markt</h2><p id="feed-status" class="small">—</p></div><span class="tag">20 s Abruf</span></div><form id="watch-form" class="watch"><label for="mint">Solana-Mint zusätzlich beobachten</label><div><input id="mint" placeholder="Token-Adresse" required maxlength="44" autocapitalize="off" spellcheck="false"><button class="secondary">Hinzufügen</button></div></form><p class="small">Manuell hinzugefügte, nicht bestätigte Tokens sind nur zur Beobachtung. Automatik nutzt bestätigte PumpPortal-Ereignisse und verfügbare SOL-Paare.</p><div class="scroll"><table><thead><tr><th>Token</th><th>Preis (SOL)</th><th>5 min</th><th>Liquidität</th><th>Signal</th></tr></thead><tbody id="tokens"></tbody></table></div></section>
+<section class="panel"><h2>Offene Paper-Trades</h2><div class="scroll"><table><thead><tr><th>Token</th><th>Einsatz</th><th>P/L geschätzt</th><th>Kurs</th></tr></thead><tbody id="positions"></tbody></table></div></section>
+<section class="panel"><div class="section-title"><h2>Trade-Verlauf</h2><button id="export" class="secondary">JSON exportieren</button></div><div class="scroll"><table><thead><tr><th>Token</th><th>Ergebnis</th><th>Grund</th><th>Zeit</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<section class="panel"><h2>Bot-Protokoll</h2><ul id="logs"></ul></section>
+<footer>Marktdaten: PumpPortal (kostenlose Ereignisse) &amp; DEX Screener (öffentliche Kurse). Render Free kann schlafen oder neu starten; alle Serverdaten sind flüchtig. Exportiere deinen Verlauf regelmäßig.</footer>
+</div></main></body></html>

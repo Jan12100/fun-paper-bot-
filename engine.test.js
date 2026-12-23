@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Engine,RULES} from './engine.js';
+import {parsePair} from './market.js';
+const now=Date.UTC(2026,0,1,12);
+const q=(mint='a',over={})=>({mint,pair:'pair-'+mint,symbol:mint,price:1,liquidity:40000,volume:4000,buys:15,sells:10,change:4,age:3600000,time:now,verified:true,samples:3,trend:.02,liquidityTrend:0,...over});
+test('starts paused; respects position cap and count',()=>{const b=new Engine(now);b.update([q()],now);assert.equal(b.positions.size,0);b.start(now);b.update([q(),q('b'),q('c')],now);assert.equal(b.positions.size,2);assert.ok([...b.positions.values()].every(p=>p.stake<=RULES.positionCap));});
+test('ignores stale, no provenance and weak liquidity',()=>{const b=new Engine(now);b.start(now);b.update([q('a',{time:now-60000}),q('b',{verified:false}),q('c',{liquidity:12})],now);assert.equal(b.positions.size,0);});
+test('stop closes via fresh data even when entries paused',()=>{const b=new Engine(now);b.start(now);b.update([q()],now);b.stop(now);b.update([q('a',{price:.7,time:now+1000}),q('c',{time:now+1000})],now+1000);assert.equal(b.positions.size,0);assert.equal(b.history[0].reason,'Stop-Loss');assert.ok(b.history[0].pnl<0);});
+test('take profit accounts for modeled costs',()=>{const b=new Engine(now);b.start(now);b.update([q()],now);b.update([q('a',{price:1.3,time:now+1000})],now+1000);assert.equal(b.history[0].reason,'Take-Profit');assert.ok(b.history[0].pnl>0);});
+test('stale positions block entry; never exit off wrong pair',()=>{const b=new Engine(now);b.start(now);b.update([q()],now);b.update([q('a',{pair:'other',price:.1,time:now+50000}),q('b',{time:now+50000})],now+50000);assert.equal(b.positions.size,1);assert.equal(b.history.length,0);});
+test('daily drawdown halts; no auto restart next day',()=>{const b=new Engine(now);b.start(now);b.cash=.97;b.guard(now);assert.equal(b.halted,true);assert.equal(b.start(now),false);b.roll(now+86400000);assert.equal(b.running,false);assert.equal(b.halted,false);});
+test('pair parser rejects non-SOL and missing quote data',()=>{assert.equal(parsePair({chainId:'solana',baseToken:{address:'x'},quoteToken:{address:'USDC'}},'x',now),null);});
